@@ -1,0 +1,33 @@
+# xg-dev-skills
+
+给 AI 编程助手用的 5 个中文开发 skill。准备合并一个 PR 时，可以让助手主动找回归；已经收到几条评审意见时，也可以让它逐条查证，看看哪些值得改。需求确认、Java 开发、故障排查和 Web 上线验收也各有对应的 skill，按手头的任务选一个就能用。
+
+## 安装
+
+以 Codex 为例，先准备好 Node.js 和 npx，将本仓库下载或克隆到本地。**在你要开发的项目根目录**运行下面的命令。示例假设项目与 `xg-dev-skills` 位于同一父目录，放在其他位置时，把 `../xg-dev-skills` 换成本仓库的实际路径。
+
+```bash
+npx --yes skills add ../xg-dev-skills --agent codex --skill '*' -y
+```
+
+如果只想先试代码评审，可以只装这一个：
+
+```bash
+npx --yes skills add ../xg-dev-skills --agent codex --skill xg-review-code -y
+```
+
+安装完成后，当前项目的 `.agents/skills/` 下会出现选中的 `xg-*` 目录。在 Codex 中打开这个项目，新建对话，输入 `$xg-review-code` 并写上要审的范围。例如：
+
+> 用 $xg-review-code 审查当前分支相对 main 的改动。优先看旧数据还能不能读，先把问题和触发条件列出来。
+
+## 每个 skill 什么时候用
+
+| 手头的任务 | 用哪个 skill | 可以这样问 |
+| --- | --- | --- |
+| 需求里还有会影响交付的歧义，希望先确认再动手 | [xg-restate-and-confirm](skills/xg-restate-and-confirm/SKILL.md) | “报表要支持导出当前列表。先说说你理解的导出范围，等我确认再改。” |
+| 在 Java 或 Spring Boot 模块里写功能、重构，或者弄清一段代码的行为 | [xg-java-dev](skills/xg-java-dev/SKILL.md) | “给设置接口加上关闭提醒的选项。旧客户端没传这个字段时，要保留用户原来的设置。” |
+| 已经观察到错误结果、偶发失败或性能退化，需要定位原因 | [xg-diagnose-bug](skills/xg-diagnose-bug/SKILL.md) | “分页导出偶尔少一条，这是样本。查清哪些记录会丢，修好后用同一份数据验证。” |
+| 准备合并代码，或要判断同事、工具给出的评审意见是否成立 | [xg-review-code](skills/xg-review-code/SKILL.md) | “先核实这三条评论，对应原编号回复；再独立看一遍 diff，有遗漏的合并阻断项单列。” |
+| Web 功能准备发布，需要判断这个版本在目标环境能否放行 | [xg-release-check](skills/xg-release-check/SKILL.md) | “测试环境的定时提醒已经能送达。检查待发版本的队列和生产 worker 配置，判断这次能否开启提醒。” |
+
+选 skill 时，看你希望拿到什么结果。同样是“导出少了一条”，手里有一份会出错的数据，想查出哪一步丢了记录，就用 `xg-diagnose-bug`；手里是一份分页重构的 diff，想判断它合入后会不会漏记录，就用 `xg-review-code`。

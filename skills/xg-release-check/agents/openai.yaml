@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web 上线前验收"
+  short_description: "沿实际用户操作验证待发版本，说明放行条件、阻断原因与复验办法"
+  default_prompt: "用 $xg-release-check 判断这批 Web 改动能否发布，列出决定所依据的验证结果。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码评审与意见复核"
+  short_description: "主动审查改动中的回归，或逐条核对已有评审意见的证据与改法"
+  default_prompt: "用 $xg-review-code 审查这批改动，指出会影响合并的问题。"

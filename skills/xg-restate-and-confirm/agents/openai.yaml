@@ -1,0 +1,4 @@
+interface:
+  display_name: "复述并确认需求"
+  short_description: "先把本轮交付和关键歧义说清楚，按用户约定的时机开始执行"
+  default_prompt: "用 $xg-restate-and-confirm 复述这次改动的范围，等我确认再开始。"

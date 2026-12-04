@@ -1,0 +1,4 @@
+interface:
+  display_name: "故障诊断与回归修复"
+  short_description: "根据实际症状定位首个异常环节，用相同输入验证修复及相邻正常路径"
+  default_prompt: "用 $xg-diagnose-bug 查明这个故障的触发条件和原因，并验证修复。"

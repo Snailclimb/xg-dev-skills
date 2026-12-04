@@ -1,0 +1,6 @@
+interface:
+  display_name: "Java 开发与评审"
+  short_description: "结合实际模块的版本和契约，编写或评审 Java 与 Spring Boot 代码"
+  default_prompt: "用 $xg-java-dev 检查这次 Java 改动的兼容性、事务和测试。"
+policy:
+  allow_implicit_invocation: true
