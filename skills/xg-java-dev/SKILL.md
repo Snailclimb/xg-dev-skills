@@ -16,7 +16,7 @@ description: 在 Java 或 Spring Boot 模块中实现功能、重构、审查改
 
 按本次改动选读：
 
-- 字段类型、集合或公共方法签名，见[类型与代码表达](references/code-style.md)。
+- 字段类型、集合、公共方法签名或独立升级的 JAR，见[类型与代码表达](references/code-style.md)。
 - 请求模型、数据映射、并发写入或事务，见[接口与持久化](references/architecture.md)。
 - 异常恢复、外部依赖、性能或测试范围，见[运行行为与验证](references/best-practices.md)。
 

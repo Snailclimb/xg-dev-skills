@@ -15,7 +15,7 @@ description: 判断一个 Web 功能、一批改动或整个站点是否具备�
 
 - 表单、读取、修改、身份归属或失败重试，见[用户操作](references/user-actions.md)。
 - 支付回调、内容审核、迁移或静态产物，见[业务专项](references/feature-checks.md)。
-- 构建配置、环境差异、上线观察或回退，见[交付与恢复](references/delivery.md)。
+- 构建配置、环境差异、灰度扩量或回退，见[交付与恢复](references/delivery.md)。
 
 ## 证据能支持多大的结论
 
