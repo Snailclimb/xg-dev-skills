@@ -4,17 +4,25 @@
 
 ## 安装
 
-以 Codex 为例，先准备好 Node.js 和 npx，将本仓库下载或克隆到本地。**在你要开发的项目根目录**运行下面的命令。示例假设项目与 `xg-dev-skills` 位于同一父目录，放在其他位置时，把 `../xg-dev-skills` 换成本仓库的实际路径。
+在要使用这些 skill 的项目里打开你的 coding agent（例如 Codex），把下面这句话直接发给它就行：
+
+> 请从 https://github.com/Snailclimb/xg-dev-skills 把全部 5 个 skill 安装到当前项目，供 Codex 使用。装好后列出已安装的 skill 名称。
+
+只想装一个时，把“全部 5 个 skill”换成具体名称，例如“只安装 `xg-review-code`”。
+
+也可以自己运行命令。以 Codex 为例，准备好 Node.js 和 npx，在**要使用这些 skill 的项目根目录**运行。全量安装用这条命令：
 
 ```bash
-npx --yes skills add ../xg-dev-skills --agent codex --skill '*' -y
+npx --yes skills add https://github.com/Snailclimb/xg-dev-skills --agent codex --skill '*' -y
 ```
 
-如果只想先试代码评审，可以只装这一个：
+只安装代码评审用这条命令：
 
 ```bash
-npx --yes skills add ../xg-dev-skills --agent codex --skill xg-review-code -y
+npx --yes skills add https://github.com/Snailclimb/xg-dev-skills --agent codex --skill xg-review-code -y
 ```
+
+如果已经把仓库克隆到本地，也可以把命令中的 GitHub 地址换成本地仓库路径，例如 `../xg-dev-skills`。
 
 安装完成后，当前项目的 `.agents/skills/` 下会出现选中的 `xg-*` 目录。在 Codex 中打开这个项目，新建对话，输入 `$xg-review-code` 并写上要审的范围。例如：
 
