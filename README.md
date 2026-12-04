@@ -6,9 +6,11 @@
 
 在要使用这些 skill 的项目里打开你的 coding agent（例如 Codex），把下面这句话直接发给它就行：
 
-> 请按你支持的安装方式，将 https://github.com/Snailclimb/xg-dev-skills 中的全部 5 个 skill 安装到当前项目。装好后列出已安装的 skill 名称。
+> 请按你支持的安装方式，把这个仓库里的所有 skill 安装到当前项目，装好后列出它们的名称。仓库地址是 https://github.com/Snailclimb/xg-dev-skills
 
-只想装一个时，把“全部 5 个 skill”换成具体名称，例如“只安装 `xg-review-code`”。
+只想装一个时，直接告诉助手要装哪个。例如：
+
+> 请按你支持的安装方式，从 https://github.com/Snailclimb/xg-dev-skills 只安装 `xg-review-code` 到当前项目。
 
 也可以自己运行命令。以 Codex 为例，准备好 Node.js 和 npx，在**要使用这些 skill 的项目根目录**运行。全量安装用这条命令：
 
