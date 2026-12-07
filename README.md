@@ -24,11 +24,15 @@ npx --yes skills add https://github.com/Snailclimb/xg-dev-skills --agent codex -
 npx --yes skills add https://github.com/Snailclimb/xg-dev-skills --agent codex --skill xg-review-code -y
 ```
 
-如果已经把仓库克隆到本地，也可以把命令中的 GitHub 地址换成本地仓库路径，例如 `../xg-dev-skills`。
+如果已经把仓库克隆到本地，也可以把命令中的 GitHub 地址换成本地仓库路径，例如 `../xg-dev-skills`。如果使用其他客户端，可以把 `--agent` 后的 `codex` 换成对应的客户端标识（例如 `claude-code`、`cursor` 或 `antigravity`）。
 
-安装完成后，当前项目的 `.agents/skills/` 下会出现选中的 `xg-*` 目录。在 Codex 中打开这个项目，新建对话，输入 `$xg-review-code` 并写上要审的范围。例如：
+以 Codex 为例，安装完成后当前项目的 `.agents/skills/` 下会出现选中的 `xg-*` 目录。打开项目并新建对话，输入 `$xg-review-code` 并写上要审的范围。例如：
 
 > 用 $xg-review-code 审查当前分支相对 main 的改动。优先看旧数据还能不能读，先把问题和触发条件列出来。
+
+如果使用 Claude Code，可用 `/xg-review-code` 调用（其他客户端按各自支持的方式调用或直接用自然语言触发）：
+
+> /xg-review-code 审查当前分支相对 main 的改动。优先看旧数据还能不能读，先把问题和触发条件列出来。
 
 ## 每个 skill 什么时候用
 
