@@ -1,4 +1,4 @@
 interface:
   display_name: "方案设计与迭代拆解"
-  short_description: "动手写代码前，收束最小闭环、核心边界与可验证的分步实施计划"
-  default_prompt: "用 $xg-design-and-plan 给这个需求出最小闭环方案、核心边界和分步实施计划，先不写代码。"
+  short_description: "确定第一版要做什么，说明关键取舍、实施顺序和每一步的验收办法"
+  default_prompt: "用 $xg-design-and-plan 给这个需求出方案，说明第一版做什么、为什么这样选、分几步做和怎样验收。先不写代码。"

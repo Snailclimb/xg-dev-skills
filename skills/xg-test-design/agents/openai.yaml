@@ -1,4 +1,4 @@
 interface:
   display_name: "测试策略与防回归验证"
-  short_description: "按失效边界设计并补写可控、防回归的自动化测试，避免只测实现的假测试"
+  short_description: "针对容易出错的行为设计或补写测试，验证用例能否发现回归"
   default_prompt: "用 $xg-test-design 为这批功能设计测试策略并补齐关键边界用例，运行后给出结果。"

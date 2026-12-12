@@ -1,6 +1,6 @@
 # xg-dev-skills
 
-一组给 AI 编程助手用的中文开发 skill。覆盖从零方案设计与迭代拆解、需求确认、Java 开发、测试防回归、故障排查、代码评审到 Web 上线验收，按手头的任务选一个就能用。
+一组给 AI 编程助手用的中文开发 skill。覆盖方案设计、需求确认、Java 开发、测试、故障排查、代码评审和 Web 上线验收。可以单独安装，也可以按任务组合使用。
 
 ## 安装
 
@@ -38,12 +38,20 @@ npx --yes skills add https://github.com/Snailclimb/xg-dev-skills --agent codex -
 
 | 手头的任务 | 用哪个 skill | 可以这样问 |
 | --- | --- | --- |
-| 希望在写代码前先定最小闭环、核心边界和分步实施计划（如从零起项目或做新功能） | [xg-design-and-plan](skills/xg-design-and-plan/SKILL.md) | “想从零做一个内部短链服务。先定第一版最小闭环、核心边界和分步计划，先不写代码。” |
+| 从零设计项目，或给已有系统制定分步改造方案 | [xg-design-and-plan](skills/xg-design-and-plan/SKILL.md) | “想做一个内部短链服务。帮我定一下第一版做什么、分几步做、每步怎么验收，先不写代码。” |
 | 需求里还有会影响交付的歧义，希望先确认再动手 | [xg-restate-and-confirm](skills/xg-restate-and-confirm/SKILL.md) | “报表要支持导出当前列表。先说说你理解的导出范围，等我确认再改。” |
 | 在 Java 或 Spring Boot 模块里写功能、重构，或者弄清一段代码的行为 | [xg-java-dev](skills/xg-java-dev/SKILL.md) | “给设置接口加上关闭提醒的选项。旧客户端没传这个字段时，要保留用户原来的设置。” |
-| 为新功能或薄弱模块设计测试策略、补写自动化测试，或改造只测实现的假测试 | [xg-test-design](skills/xg-test-design/SKILL.md) | “给优惠券核销接口补齐防回归测试，重点覆盖重复核销和越权，不要全 mock 持久层。” |
+| 设计或补写自动化测试，核实用例是否真的测到了目标行为 | [xg-test-design](skills/xg-test-design/SKILL.md) | “给优惠券核销接口补齐防回归测试，重点覆盖重复核销和越权，不要全 mock 持久层。” |
 | 已经观察到错误结果、偶发失败或性能退化，需要定位原因 | [xg-diagnose-bug](skills/xg-diagnose-bug/SKILL.md) | “分页导出偶尔少一条，这是样本。查清哪些记录会丢，修好后用同一份数据验证。” |
-| 准备合并代码，或要判断同事、工具给出的评审意见是否成立 | [xg-review-code](skills/xg-review-code/SKILL.md) | “先核实这三条评论，对应原编号回复；再独立看一遍 diff，有遗漏的合并阻断项单列。” |
+| 准备合并代码，或要判断同事、工具给出的评审意见是否成立 | [xg-review-code](skills/xg-review-code/SKILL.md) | “先按原编号核实这三条评论，再独立审一遍分支改动，单列遗漏的合并阻断项。” |
 | Web 功能准备发布，需要判断这个版本在目标环境能否放行 | [xg-release-check](skills/xg-release-check/SKILL.md) | “测试环境的定时提醒已经能送达。检查待发版本的队列和生产 worker 配置，判断这次能否开启提醒。” |
 
-选 skill 时，看你希望拿到什么结果。同样是“先别直接写代码”，明确要求先复述理解并等你确认后再往下走，用 `xg-restate-and-confirm`；要求本轮直接给出一版最小闭环方案、核心边界和分步实施计划，用 `xg-design-and-plan`。同样是“导出少了一条”，手里有一份会出错的数据，想查出哪一步丢了记录，就用 `xg-diagnose-bug`；手里是一份分页重构的 diff，想判断它合入后会不会漏记录，就用 `xg-review-code`。
+## 相似的请求怎么选
+
+- “先给方案，确认后再写代码”用 `xg-design-and-plan`，这轮先拿到完整方案。“先复述，确认后再出方案”用 `xg-restate-and-confirm`，这轮只核对理解。
+- “分页导出少了一条，查清原因”用 `xg-diagnose-bug`。“这份分页重构会不会漏记录，能合吗”用 `xg-review-code`。本地同一个文件改了几次，可以指定“只审已暂存的部分”或“只看还没暂存的编辑”。
+- “这次构建里核销用例跑了吗”用 `xg-test-design`。“灰度版本的核销功能能否全量开放”用 `xg-release-check`，需要检查实际命中该版本的业务结果。
+
+## 复跑评测
+
+在本仓库运行 `python3 evals/prompt.py E8` 可以取出单条问题和配套材料。如何检查助手选了哪个 skill、有没有越过约定的停止点，见[行为与路由评测](evals/cases.md)。
